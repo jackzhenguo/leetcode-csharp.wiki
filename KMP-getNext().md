@@ -2,9 +2,7 @@
 
 字符串模式匹配，普通模式非常好理解，拿着模式串依次与主串做比较，知道完全匹配，但是这种算法，主串得不断地回溯，时间复杂度O(n*m)。
 
-<center>
 ![这里写图片描述](http://img.blog.csdn.net/20170323130507983?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZGFpZ3VhbHU=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
-<center>
 唐纳德·克努特
 
 有没有降低时间复杂度的可能，唐纳德·克努特等人想到了一种办法不用使主串不停地回溯，而每次使模式串的某个字符与主串的待比较字符对齐，这个算法简称*KMP*。求解模式串的哪个字符该与这次比较的主串字符对齐，是*KMP*算法的核心，简称*next*函数或失配函数。这种算法求解复杂度降低到O（n+m）。
