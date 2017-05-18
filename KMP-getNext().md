@@ -2,8 +2,8 @@
 
 字符串模式匹配，普通模式非常好理解，拿着模式串依次与主串做比较，知道完全匹配，但是这种算法，主串得不断地回溯，时间复杂度O(n*m)。
 
-![这里写图片描述](http://img.blog.csdn.net/20170323130507983?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZGFpZ3VhbHU=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
-唐纳德·克努特
+![唐纳德·克努特](http://img.blog.csdn.net/20170323130507983?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZGFpZ3VhbHU=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
+
 
 有没有降低时间复杂度的可能，唐纳德·克努特等人想到了一种办法不用使主串不停地回溯，而每次使模式串的某个字符与主串的待比较字符对齐，这个算法简称*KMP*。求解模式串的哪个字符该与这次比较的主串字符对齐，是*KMP*算法的核心，简称*next*函数或失配函数。这种算法求解复杂度降低到O（n+m）。
 
@@ -16,9 +16,9 @@ next[j]=k表达的意思是从模式串的 **1~j-1** 组成的子模式串，最
 
 ---
 再看一下失配函数*next[j]*的严格定义，模式串字符的编码从1开始。
-<center>
+
 ![这里写图片描述](http://img.blog.csdn.net/20170323094825967?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZGFpZ3VhbHU=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
-<center>
+
 
 <h3>next函数分析</h3>
 
@@ -29,24 +29,24 @@ next 函数值仅取决于模式串本身而与相匹配的主串无关。从nex
 "P1...Pk-1" = "Pj-k+1...Pj-1"
 ```
 图形化显示（一条竖线表示一个字符）：
-<center>
+
 ![这里写图片描述](http://img.blog.csdn.net/20170323120002061?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZGFpZ3VhbHU=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
-<center>
+
 
 其中k为满足1 < k < j的某个值，并且不能存在k' > k满足上个等式。此时<font color=blue> next[j+1]=? 分两种情况讨论，
 
 1）若 Pk = Pj ，则 next[j+1] = next[j] + 1 ，即 k + 1 ，如下图显示：
-<center>
+
 ![这里写图片描述](http://img.blog.csdn.net/20170323120113094?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZGFpZ3VhbHU=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
-<center>
+
 
 2）若Pk不等于Pj，如下图所示，我们把如下字符，看成一个字符串，寻找它的最长相同的前、后缀：
 ```
 "P1...Pj+1"
 ```
-<center>
+
 ![这里写图片描述](http://img.blog.csdn.net/20170323120920515?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZGFpZ3VhbHU=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
-<center>
+
 
 此时我们已知一个条件：
 ```
@@ -56,9 +56,9 @@ next 函数值仅取决于模式串本身而与相匹配的主串无关。从nex
 ```
 next[k]=k'
 ```
-<center>
+
 ![这里写图片描述](http://img.blog.csdn.net/20170323122049827?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZGFpZ3VhbHU=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
-<center>
+
 
 并且我们根据已知条件 'P1...Pk-1' = 'Pj-k+1...Pj-1'，可以推导出在右侧黄色区域也存在这样的咖啡色区域，根据等式传递，我们可以得出：
 
@@ -77,13 +77,13 @@ next[j+1]=1
 
 <h3>失配函数代码实现</h3>
 
-```
+```C#
         /// <summary>
         /// 失配函数
         /// </summary>
         /// <param name="p">模式字符串（编码从索引位置1开始）</param>
         /// <returns>模式字符串中每个字符的失配值数组</returns>
-        private static int[] getNext(char[] p)
+        private int[] getNext(char[] p)
         {
             int[] next = new int[p.Length];
             next[1] = 0;
@@ -210,7 +210,7 @@ next[j+1]=1
 ```
 
 模拟结果展示：
-<center>
+
 ![这里写图片描述](http://img.blog.csdn.net/20170323125816952?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZGFpZ3VhbHU=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 
 源码下载：
