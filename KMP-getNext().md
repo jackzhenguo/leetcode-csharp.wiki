@@ -108,7 +108,7 @@ next[j+1]=1
 <h3>模拟分析</h3>
 
 模拟失配函数求解的整个过程代码。
-```
+```C#
         static void Main(string[] args)
         {
             string pattern = "abaabcac";
@@ -136,7 +136,7 @@ next[j+1]=1
         }
 ```
 
-```
+```C#
         private static int[] getNextWithTest(char[] p)
         {
             int[] next = new int[p.Length];
