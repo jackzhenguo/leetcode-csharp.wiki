@@ -1,6 +1,6 @@
 this wiki references: [Floyd circle](https://en.wikipedia.org/wiki/Cycle_detection)
 
-![Floyd tortoise and hare]()
+![Floyd tortoise and hare](https://github.com/jackzhenguo/leetcode-csharp/blob/master/Images/floyd%20circle.jpg)
 
 Floyd's "tortoise and hare" cycle detection algorithm, applied to the sequence 2, 0, 6, 3, 1, 6, 3, 1, ...
 Floyd's cycle-finding algorithm is a pointer algorithm that uses only two pointers, which move through the sequence at different speeds. It is also called the "tortoise and the hare algorithm", alluding to Aesop's fable of The Tortoise and the Hare.  
